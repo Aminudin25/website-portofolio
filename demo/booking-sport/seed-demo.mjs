@@ -387,7 +387,7 @@ async function createUpcoming(customerTokens, andiToken, adminToken) {
 }
 
 // Hanya jalan kalau file ini dieksekusi langsung, bukan saat di-import oleh record.mjs.
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (import.meta.url === (process.argv[1] && pathToFileURL(process.argv[1]).href)) {
   if (process.argv.includes('--reset')) reset()
   else await main()
 }

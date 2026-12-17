@@ -173,6 +173,7 @@ const projects: Project[] = [
     stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind'],
     repo: 'https://github.com/Aminudin25/Silsilah-Keluarga',
     live: { url: 'https://silsilah-keluarga-atmodimedjo.vercel.app/', label: 'Situs live (khusus anggota)' },
+    video: { src: '/videos/silsilah-keluarga.mp4', poster: '/images/projects/silsilah-keluarga.webp' },
   },
 ]
 

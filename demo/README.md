@@ -42,6 +42,34 @@ dan pengajuan venue Cimahi dikembalikan ke status pending.
 Akun demo: customer `andi@demo.local` / `demo12345`, mitra `mitra@demo.local` / `mitra12345`,
 admin `superadmin@admin.com` / `admin123`.
 
+## Silsilah Keluarga
+
+Direkam dari **Supabase lokal** (Docker) berisi keluarga fiktif 4 generasi, bukan dari situs live.
+`run-app.mjs` mengisi env Supabase secara eksplisit dan `localSupabase()` menolak URL selain localhost,
+jadi aplikasi tidak mungkin tersambung ke Supabase production. Kode OTP login diambil dari Mailpit lokal.
+
+Aplikasinya butuh Next.js ≥ 16.5.3: versi 16.4.3 punya celah keamanan dan Next.js menolak menjalankannya.
+
+```bash
+# 1. Supabase lokal (migrasi di silsilah/supabase/migrations adalah salinan dari repo Silsilah-Keluarga)
+cd silsilah && npx supabase start -x realtime,studio,edge-runtime,logflare,vector,supavisor,imgproxy,postgres-meta && cd ..
+
+# 2. Keluarga fiktif + 5 akun (dimas@example.com = super admin)
+node silsilah/seed-demo.mjs
+
+# 3. Build + start aplikasi di http://127.0.0.1:3100 (terminal lain)
+node silsilah/run-app.mjs              # SILSILAH_DIR=<path> untuk repo/worktree lain
+
+# 4. Rekam, lalu kompres
+node silsilah/record.mjs
+node encode.mjs silsilah-keluarga 19.2
+
+# 5. Matikan Supabase lokal
+cd silsilah && npx supabase stop
+```
+
+Helper kursor, keterangan adegan, dan pencatat potongan ada di `lib/recorder.mjs`.
+
 ## Encode
 
 `encode.mjs` membuang bagian layar kosong (dicatat `record.mjs` di `out/<nama>-cuts.json`),
