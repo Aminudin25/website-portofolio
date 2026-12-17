@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Rekaman mentah demo Playwright (hasil akhir ada di public/videos)
+demo/out

@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-demo-recorder",
+  "private": true,
+  "type": "module",
+  "description": "Script Playwright untuk mengisi data demo dan merekam video demo project portofolio.",
+  "scripts": {
+    "seed:booking": "node booking-sport/seed-demo.mjs",
+    "record:booking": "node booking-sport/record.mjs"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "playwright": "^1.66.0"
+  }
+}

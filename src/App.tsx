@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import ProjectVideo from './ProjectVideo'
 
 const CV_URL = '/cv/CV-Dede-Aminudin-Nurdinillah.pdf'
 const EMAIL = 'aminudinnurdinillah0@gmail.com'
@@ -125,24 +126,53 @@ const experience: Experience[] = [
   },
 ]
 
-const projects = [
+type Project = {
+  number: string
+  title: string
+  category: string
+  status: string
+  description: string
+  highlights: string[]
+  stack: string[]
+  repo: string
+  live?: { url: string; label: string }
+  video?: { src: string; poster: string }
+}
+
+const projects: Project[] = [
   {
     number: '01',
     title: 'Booking Sport',
     category: 'Full-Stack Application',
+    status: 'Dalam pengembangan',
     description:
-      'Platform pemesanan lapangan olahraga dengan alur booking, autentikasi, role pengguna, dan dashboard mitra.',
-    stack: ['Go', 'Gin Gonic', 'PostgreSQL'],
-    link: 'https://github.com/Aminudin25',
+      'Platform booking lapangan olahraga multi-venue: customer memesan slot per jam, mitra mengelola jadwal dan lapangan, admin memverifikasi mitra baru.',
+    highlights: [
+      'Monolith modular Go (Echo, GORM) dengan layer handler → service → repository di tiap module.',
+      'Pencegahan bentrok booking, termasuk request bersamaan, dibuktikan dengan integration test di Postgres.',
+      'Peran Super Admin, owner, dan staf venue; KYC mitra dengan enkripsi AES-GCM untuk NIK dan nomor rekening.',
+      'CI GitHub Actions: gofmt, go vet, go test -race, serta build dan lint frontend.',
+    ],
+    stack: ['Go', 'Echo', 'GORM', 'PostgreSQL', 'Redis', 'React'],
+    repo: 'https://github.com/Aminudin25/book-sport',
+    video: { src: '/videos/booking-sport.mp4', poster: '/images/projects/booking-sport.webp' },
   },
   {
     number: '02',
     title: 'Silsilah Keluarga',
     category: 'Web Application',
+    status: 'Sudah dirilis',
     description:
-      'Aplikasi untuk mengelola data keluarga, hubungan antaranggota, dan pohon silsilah dalam tampilan yang mudah dipahami.',
-    stack: ['Next.js', 'Supabase', 'PostgreSQL'],
-    link: 'https://github.com/Aminudin25',
+      'Situs silsilah keluarga besar yang privat: daftar anggota, profil, pohon silsilah visual, dan foto, hanya untuk anggota yang diundang.',
+    highlights: [
+      'Login tanpa password dengan kode sekali pakai lewat email; pendaftaran publik ditutup.',
+      'Tiga peran (super admin, admin cabang, member) ditegakkan di database dengan Row Level Security Postgres.',
+      'Skrip tes RLS dengan data keluarga fiktif untuk memastikan siapa boleh melihat dan mengubah apa.',
+      'Data pribadi anggota yang masih hidup disembunyikan untuk member; foto di storage privat.',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind'],
+    repo: 'https://github.com/Aminudin25/Silsilah-Keluarga',
+    live: { url: 'https://silsilah-keluarga-atmodimedjo.vercel.app/', label: 'Situs live (khusus anggota)' },
   },
 ]
 
@@ -343,14 +373,17 @@ function App() {
               <h2>Project <em>pribadi.</em></h2>
             </div>
             <p className="work-intro">
-              Project yang sedang saya kembangkan sendiri. Project klien bersifat rahasia,
-              ringkasannya ada di bagian Pengalaman.
+              Project yang saya bangun sendiri, dari desain sistem sampai rilis. Project klien
+              bersifat rahasia, ringkasannya ada di bagian Pengalaman.
             </p>
           </div>
 
           <div className="project-grid">
             {projects.map((project) => (
               <article className="project-card" key={project.title}>
+                {project.video ? (
+                  <ProjectVideo src={project.video.src} poster={project.video.poster} title={project.title} />
+                ) : (
                 <div className="project-preview">
                   <div className="preview-number">{project.number}</div>
                   <div className="preview-window">
@@ -367,21 +400,31 @@ function App() {
                     </div>
                   </div>
                 </div>
+                )}
                 <div className="project-info">
-                  <p>{project.category} · <b className="project-status">Dalam pengembangan</b></p>
+                  <p>{project.category} · <b className="project-status">{project.status}</b></p>
                   <h3>{project.title}</h3>
                   <div className="project-description">
                     <span>{project.description}</span>
                     <a
                       className="project-link"
-                      href={project.link}
+                      href={project.repo}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`Lihat GitHub ${project.title}`}
                     >↗</a>
                   </div>
+                  <ul className="project-highlights">
+                    {project.highlights.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
                   <div className="stack">
                     {project.stack.map((item) => <span key={item}>{item}</span>)}
+                  </div>
+                  <div className="project-links">
+                    <a href={project.repo} target="_blank" rel="noreferrer">Kode di GitHub ↗</a>
+                    {project.live && (
+                      <a href={project.live.url} target="_blank" rel="noreferrer">{project.live.label} ↗</a>
+                    )}
                   </div>
                 </div>
               </article>
