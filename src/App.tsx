@@ -175,6 +175,23 @@ const projects: Project[] = [
     live: { url: 'https://silsilah-keluarga-atmodimedjo.vercel.app/', label: 'Situs live (khusus anggota)' },
     video: { src: '/videos/silsilah-keluarga.mp4', poster: '/images/projects/silsilah-keluarga.webp' },
   },
+  {
+    number: '03',
+    title: 'Crowdfunding',
+    category: 'Full-Stack Application',
+    status: 'Dalam pengembangan',
+    description:
+      'Platform crowdfunding GoCrowd: pengguna membuat campaign penggalangan dana, backer mendukung lewat pembayaran Midtrans, dan admin memantau semuanya dari panel admin.',
+    highlights: [
+      'REST API Go (Gin, GORM, MySQL) dengan layer handler → service → repository per domain, ditambah panel admin server-side berbasis HTML template.',
+      'Integrasi Midtrans Snap: webhook diverifikasi lewat signature SHA-512 dan nominal, dan dana campaign hanya ditambah sekali walau notifikasi dikirim berulang.',
+      'Cadangan webhook lewat Status API Midtrans dengan UPDATE bersyarat, jadi webhook dan pengecekan yang berjalan bersamaan tidak menggandakan dana.',
+      'Autentikasi JWT dan bcrypt, dokumentasi Swagger UI, unit test untuk service; frontend Nuxt dan Tailwind CSS.',
+    ],
+    stack: ['Go', 'Gin', 'GORM', 'MySQL', 'Midtrans', 'Nuxt'],
+    repo: 'https://github.com/Aminudin25/Crowdfunding',
+    video: { src: '/videos/crowdfunding.mp4', poster: '/images/projects/crowdfunding.webp' },
+  },
 ]
 
 function App() {

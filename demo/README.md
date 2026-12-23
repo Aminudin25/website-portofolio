@@ -68,6 +68,35 @@ node encode.mjs silsilah-keluarga 19.2
 cd silsilah && npx supabase stop
 ```
 
+## Crowdfunding (GoCrowd)
+
+Direkam dari backend dan frontend Crowdfunding yang berjalan di lokal, memakai database dev (`DB_NAME` di
+`Crowdfunding/backend/.env`). Semua campaign, akun, dan riwayat transaksi di video **fiktif**. Akun demo memakai
+domain `@demo.local`, dan dua campaign contoh bawaan seed (id 1 dan 2) diganti isinya menjadi campaign demo.
+Gambar campaign diambil dari aset template di `Crowdfunding/frontend/static`.
+
+Pembayaran di video sungguhan, tetapi di **Midtrans sandbox** dengan kartu uji `4811 1111 1111 1114`.
+Statusnya diperbarui oleh webhook lewat tunnel, atau lewat Status API Midtrans saat halaman transaksi dibuka.
+
+```bash
+# 1. MySQL, backend (:8081), frontend (:3000), dan tunnel Cloudflare ke backend berjalan
+#    (lihat Crowdfunding/README.md dan Crowdfunding/backend/README.md bagian Midtrans)
+
+# 2. Isi data demo: 6 campaign, ±35 akun, ±570 transaksi. --reset untuk membuat ulang.
+node crowdfunding/seed-demo.mjs
+
+# 3. Rekam, lalu kompres
+node crowdfunding/record.mjs           # APP_URL / API_URL untuk port lain
+node encode.mjs crowdfunding 12.6
+```
+
+`record.mjs` bisa dijalankan berulang kali: sebelum merekam, pembayaran dari rekaman sebelumnya dihapus
+dan dana campaign dihitung ulang. Seed membaca `DB_NAME` dan `DB_PASSWORD` dari `Crowdfunding/backend/.env`
+dan menjalankan SQL lewat container `mysql-local` (ganti dengan `MYSQL_CONTAINER`).
+
+Akun demo (password `demo12345`): backer `andi@demo.local`, pembuat campaign `raka@demo.local`.
+Panel admin memakai akun seed bawaan `admin@example.com` / `password`.
+
 Helper kursor, keterangan adegan, dan pencatat potongan ada di `lib/recorder.mjs`.
 
 ## Encode
