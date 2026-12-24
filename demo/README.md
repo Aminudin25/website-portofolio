@@ -95,7 +95,8 @@ dan dana campaign dihitung ulang. Seed membaca `DB_NAME` dan `DB_PASSWORD` dari 
 dan menjalankan SQL lewat container `mysql-local` (ganti dengan `MYSQL_CONTAINER`).
 
 Akun demo (password `demo12345`): backer `andi@demo.local`, pembuat campaign `raka@demo.local`.
-Panel admin memakai akun seed bawaan `admin@example.com` / `password`.
+Adegan panel admin (`/admin` di frontend) memakai akun seed bawaan `admin@example.com` / `password`;
+ganti dengan `ADMIN_EMAIL` / `ADMIN_PASSWORD` kalau akunnya berbeda.
 
 Helper kursor, keterangan adegan, dan pencatat potongan ada di `lib/recorder.mjs`.
 

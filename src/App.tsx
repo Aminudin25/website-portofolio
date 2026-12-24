@@ -183,7 +183,7 @@ const projects: Project[] = [
     description:
       'Platform crowdfunding GoCrowd: pengguna membuat campaign penggalangan dana, backer mendukung lewat pembayaran Midtrans, dan admin memantau semuanya dari panel admin.',
     highlights: [
-      'REST API Go (Gin, GORM, MySQL) dengan layer handler → service → repository per domain, ditambah panel admin server-side berbasis HTML template.',
+      'REST API Go (Gin, GORM, MySQL) dengan layer handler → service → repository per domain, termasuk API panel admin yang memeriksa token dan role admin di server.',
       'Integrasi Midtrans Snap: webhook diverifikasi lewat signature SHA-512 dan nominal, dan dana campaign hanya ditambah sekali walau notifikasi dikirim berulang.',
       'Cadangan webhook lewat Status API Midtrans dengan UPDATE bersyarat, jadi webhook dan pengecekan yang berjalan bersamaan tidak menggandakan dana.',
       'Autentikasi JWT dan bcrypt, dokumentasi Swagger UI, unit test untuk service; frontend Nuxt dan Tailwind CSS.',

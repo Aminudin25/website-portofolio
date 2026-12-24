@@ -3,6 +3,7 @@
 // Prasyarat (lihat demo/README.md):
 //   - Data demo sudah diisi (crowdfunding/seed-demo.mjs).
 //   - Backend di API_URL dan frontend di APP_URL berjalan, dengan key Midtrans SANDBOX di backend/.env.
+//     Panel admin ada di frontend (/admin), login dengan akun ber-role admin (ADMIN_EMAIL / ADMIN_PASSWORD).
 //   - Tunnel ke backend aktif dan Notification URL di dashboard Midtrans sandbox mengarah ke sana
 //     (tanpa tunnel status tetap diperbarui lewat Status API saat halaman transaksi dibuka).
 // Hasil: demo/out/crowdfunding-raw.webm + crowdfunding-cuts.json. Kompres dengan encode.mjs.
@@ -39,6 +40,7 @@ async function main() {
   rmSync(tmp, { recursive: true, force: true })
   prepare()
   const ownerToken = await signIn(DEMO.owner.email)
+  const adminToken = await signIn(ADMIN.email, ADMIN.password)
 
   const browser = await chromium.launch({ channel: 'msedge' })
   // Panaskan halaman dan gambar dulu (tanpa merekam) supaya video tidak menunggu render pertama.
@@ -177,14 +179,22 @@ async function main() {
   await r.scrollBy(await page.getByText('Transaction history').evaluate((el) => el.getBoundingClientRect().top - 90), 36)
   await r.pause(2200)
 
-  // 7. Panel admin server-side (Go + HTML template).
-  await jump(API + '/login', '7 · Panel admin (Go + HTML template)')
-  await r.pause(400)
-  await r.type(page.locator('input[name=email]'), ADMIN.email, 40)
-  await r.type(page.locator('input[name=password]'), ADMIN.password, 40)
-  await nav(page.locator('button[type=submit], input[type=submit]').first(), '**/users')
-  await nav(page.getByRole('link', { name: 'Transaction' }), '**/transactions')
-  await r.pause(2000)
+  // 7. Panel admin di frontend (API /api/v1/admin, role diperiksa di server).
+  await jump(APP + '/admin', '7 · Panel admin', async () => {
+    await useToken(adminToken)
+  })
+  await page.getByText('Recent transactions').waitFor()
+  await page.waitForFunction(() => !document.querySelector('.admin-page-header button[disabled]'))
+  await r.pause(1800)
+  await r.scrollBy(await page.getByText('Recent transactions').evaluate((el) => el.getBoundingClientRect().top - 120), 30)
+  await r.pause(1800)
+  await r.click(page.locator('.admin-nav').getByRole('link', { name: 'Transactions' }), { wait: 0 })
+  await page.waitForURL('**/admin/transactions')
+  await page.locator('.admin-table').waitFor()
+  await r.pause(900)
+  await r.type(page.getByPlaceholder('Search order, supporter or campaign'), 'Kibo', 80)
+  await r.pause(800)
+  await r.click(page.locator('.admin-chip').filter({ hasText: 'Paid' }), { wait: 1800 })
   await r.caption('')
   await r.pause(500)
   }
