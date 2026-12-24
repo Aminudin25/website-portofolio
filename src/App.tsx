@@ -134,7 +134,6 @@ type Project = {
   description: string
   highlights: string[]
   stack: string[]
-  repo: string
   live?: { url: string; label: string }
   video?: { src: string; poster: string }
 }
@@ -154,7 +153,6 @@ const projects: Project[] = [
       'CI GitHub Actions: gofmt, go vet, go test -race, serta build dan lint frontend.',
     ],
     stack: ['Go', 'Echo', 'GORM', 'PostgreSQL', 'Redis', 'React'],
-    repo: 'https://github.com/Aminudin25/book-sport',
     video: { src: '/videos/booking-sport.mp4', poster: '/images/projects/booking-sport.webp' },
   },
   {
@@ -171,7 +169,6 @@ const projects: Project[] = [
       'Data pribadi anggota yang masih hidup disembunyikan untuk member; foto di storage privat.',
     ],
     stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind'],
-    repo: 'https://github.com/Aminudin25/Silsilah-Keluarga',
     live: { url: 'https://silsilah-keluarga-atmodimedjo.vercel.app/', label: 'Situs live (khusus anggota)' },
     video: { src: '/videos/silsilah-keluarga.mp4', poster: '/images/projects/silsilah-keluarga.webp' },
   },
@@ -189,7 +186,6 @@ const projects: Project[] = [
       'Autentikasi JWT dan bcrypt, dokumentasi Swagger UI, unit test untuk service; frontend Nuxt dan Tailwind CSS.',
     ],
     stack: ['Go', 'Gin', 'GORM', 'MySQL', 'Midtrans', 'Nuxt'],
-    repo: 'https://github.com/Aminudin25/Crowdfunding',
     video: { src: '/videos/crowdfunding.mp4', poster: '/images/projects/crowdfunding.webp' },
   },
 ]
@@ -424,13 +420,15 @@ function App() {
                   <h3>{project.title}</h3>
                   <div className="project-description">
                     <span>{project.description}</span>
-                    <a
-                      className="project-link"
-                      href={project.repo}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Lihat GitHub ${project.title}`}
-                    >↗</a>
+                    {project.live && (
+                      <a
+                        className="project-link"
+                        href={project.live.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Buka ${project.title}`}
+                      >↗</a>
+                    )}
                   </div>
                   <ul className="project-highlights">
                     {project.highlights.map((item) => <li key={item}>{item}</li>)}
@@ -439,7 +437,7 @@ function App() {
                     {project.stack.map((item) => <span key={item}>{item}</span>)}
                   </div>
                   <div className="project-links">
-                    <a href={project.repo} target="_blank" rel="noreferrer">Kode di GitHub ↗</a>
+                    <span className="project-private">Kode privat · bisa saya tunjukkan saat interview</span>
                     {project.live && (
                       <a href={project.live.url} target="_blank" rel="noreferrer">{project.live.label} ↗</a>
                     )}

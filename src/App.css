@@ -574,6 +574,15 @@
   text-transform: uppercase;
 }
 
+.project-links .project-private {
+  padding-bottom: 3px;
+  color: #666660;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
 .contact-email {
   margin-top: 28px;
   font-size: clamp(16px, 2vw, 22px);
@@ -664,6 +673,7 @@
 :root[data-theme='dark'] .project-description span,
 :root[data-theme='dark'] .experience-summary,
 :root[data-theme='dark'] .project-highlights,
+:root[data-theme='dark'] .project-links .project-private,
 :root[data-theme='dark'] .work-project ul,
 :root[data-theme='dark'] .education-grid span {
   color: #bbbdb6;
